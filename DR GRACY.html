@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Clínica Graciene Moura | Estética e Saúde</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Library (scroll reveal) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffcf8;
+      color: #2c2a29;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Cores principais: dourado, rosé, bege */
+    :root {
+      --gold: #c6a43f;
+      --gold-light: #e0c87c;
+      --rose: #f5e1da;
+      --beige: #faf3ec;
+      --dark: #2e2a28;
+      --white: #ffffff;
+      --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 20px 35px -10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Scroll reveal */
+    [data-aos] {
+      transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* Container padrão */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Botões globais */
+    .btn-gold {
+      background: var(--gold);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 8px rgba(198, 164, 63, 0.2);
+    }
+
+    .btn-gold i {
+      font-size: 1rem;
+    }
+
+    .btn-gold:hover {
+      background: #b38f2c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(198, 164, 63, 0.3);
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3a3735;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 40px 0 60px;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-content h2 {
+      font-size: 3rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #2c2a29;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin: 20px 0 32px;
+      color: #5e5a57;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: linear-gradient(145deg, #f7ede5, #fff4ed);
+      border-radius: 48px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 32px;
+      object-fit: cover;
+      height: 380px;
+      display: block;
+      background: #e6d9cf;
+    }
+
+    /* Seções gerais */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(198, 164, 63, 0.15);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #2e2a28;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 50px auto;
+      color: #6a655f;
+    }
+
+    /* cards serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      border: 1px solid #f3ebe3;
+      text-align: center;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.1);
+      border-color: var(--gold-light);
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #5b5652;
+      margin-bottom: 12px;
+    }
+
+    .benefit {
+      font-weight: 500;
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin: 15px 0 20px;
+    }
+
+    /* Sobre */
+    .about-wrapper {
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .about-img {
+      flex: 1;
+      background: var(--rose);
+      border-radius: 36px;
+      padding: 15px;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 28px;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .badge-gold {
+      background: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin: 20px 0 12px;
+    }
+
+    /* galeria */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      background: #fef7f0;
+      border-radius: 28px;
+      overflow: hidden;
+      height: 250px;
+      box-shadow: var(--shadow-sm);
+      transition: 0.3s;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    /* depoimentos */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 28px;
+      border-radius: 32px;
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--gold);
+    }
+
+    .testimonial-card i {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    /* agendamento form */
+    .form-card {
+      background: var(--white);
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px;
+      border-radius: 48px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 50px;
+      border: 1px solid #e2d9d2;
+      background: #fefaf7;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    /* contato */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-info p {
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .map-placeholder {
+      flex: 1;
+      background: #e7dfd7;
+      border-radius: 32px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a7e72;
+    }
+
+    /* botão flutuante whatsapp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: 0.2s;
+      z-index: 99;
+      cursor: pointer;
+      border: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background: #20b859;
+    }
+
+    footer {
+      background: #2e2a28;
+      color: #cfc9c2;
+      text-align: center;
+      padding: 32px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+      .navbar {
+        flex-direction: column;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Botão flutuante WhatsApp -->
+<a href="https://wa.me/5511999999999?text=Olá%2C%20gostaria%20de%20mais%20informações%20sobre%20os%20procedimentos!" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="container">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <h1>Clínica <span>Graciene Moura</span></h1>
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#agendamento">Agendar</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-content" data-aos="fade-right">
+        <h2>Realçando sua beleza com <br>segurança e naturalidade</h2>
+        <p>Equipe especializada, tecnologia de ponta e um ambiente acolhedor. Sua autoestima é o nosso maior resultado.</p>
+        <div class="hero-buttons">
+          <button class="btn-gold" id="btnAgendarHero"><i class="far fa-calendar-alt"></i> Agendar consulta</button>
+          <button class="btn-outline-gold" id="btnWhatsHero"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</button>
+        </div>
+      </div>
+      <div class="hero-image" data-aos="fade-left">
+        <img src="https://placehold.co/600x400/f5e1da/c6a43f?text=Clínica+Graciene+Moura" alt="Ambiente clínica luxo">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="section-title" data-aos="fade-up">Procedimentos Exclusivos</div>
+    <div class="section-sub" data-aos="fade-up">Tecnologia e arte a favor da sua beleza natural</div>
+    <div class="services-grid">
+      <!-- serviço 1 -->
+      <div class="service-card" data-aos="zoom-in">
+        <div class="service-icon"><i class="fas fa-syringe"></i></div>
+        <h3>Botox</h3>
+        <p>Suaviza linhas de expressão e previne rugas, mantendo a naturalidade do seu rosto.</p>
+        <div class="benefit">✨ Benefício: redução imediata de rugas e expressão relaxada</div>
+        <button class="btn-outline-gold service-agendar" data-servico="Botox">Agendar</button>
+      </div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="50">
+        <div class="service-icon"><i class="fas fa-fill-drip"></i></div>
+        <h3>Preenchimento facial</h3>
+        <p>Restaura volume, harmoniza contornos e realça sua beleza única.</p>
+        <div class="benefit">✨ Benefício: contornos definidos e aparência rejuvenescida</div>
+        <button class="btn-outline-gold service-agendar" data-servico="Preenchimento facial">Agendar</button>
+      </div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="service-icon"><i class="fas fa-feather-alt"></i></div>
+        <h3>Depilação</h3>
+        <p>Alta tecnologia com conforto e resultados duradouros para pele macia.</p>
+        <div class="benefit">✨ Benefício: pele lisa e sem pelos por muito mais tempo</div>
+        <button class="btn-outline-gold service-agendar" data-servico="Depilação">Agendar</button>
+      </div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="150">
+        <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+        <h3>Limpeza de pele</h3>
+        <p>Renovação profunda, extração de cravos e revitalização facial.</p>
+        <div class="benefit">✨ Benefício: pele purificada, radiante e sem acne</div>
+        <button class="btn-outline-gold service-agendar" data-servico="Limpeza de pele">Agendar</button>
+      </div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="service-icon"><i class="fas fa-microscope"></i></div>
+        <h3>Outros procedimentos</h3>
+        <p>Peeling, microagulhamento, harmonização e tratamentos personalizados.</p>
+        <div class="benefit">✨ Benefício: resultados únicos para cada necessidade</div>
+        <button class="btn-outline-gold service-agendar" data-servico="Outros procedimentos">Agendar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE A PROFISSIONAL -->
+  <section id="sobre">
+    <div class="about-wrapper">
+      <div class="about-img" data-aos="fade-right">
+        <img src="https://placehold.co/500x500/f7ede5/c6a43f?text=Dra.+Graciene+Moura" alt="Graciene Moura">
+      </div>
+      <div class="about-text" data-aos="fade-left">
+        <h3>Graciene Moura</h3>
+        <div class="badge-gold">CRM ativo • Especialista em Harmonização Facial</div>
+        <p><strong>Formação:</strong> Medicina pela Universidade Federal, Residência em Dermatologia, Fellowship em Estética Avançada no Brasil e Europa.</p>
+        <p><strong>Experiência:</strong> Mais de 12 anos transformando vidas com procedimentos minimamente invasivos. Mais de 3.000 pacientes atendidos com segurança.</p>
+        <p><strong>Diferencial:</strong> Atendimento humanizado, escuta ativa e protocolos exclusivos que unem ciência e arte. Cada procedimento é pensado para realçar sua essência.</p>
+        <p><i class="fas fa-heart" style="color: var(--gold);"></i> "Acredito que beleza e naturalidade andam juntas. Meu compromisso é a sua confiança."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA / RESULTADOS -->
+  <section id="galeria">
+    <div class="section-title" data-aos="fade-up">Resultados & Ambiente</div>
+    <div class="section-sub" data-aos="fade-up">Veja alguns registros da nossa clínica e procedimentos</div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-aos="flip-left"><img src="https://placehold.co/400x300/f0e2d6/c6a43f?text=Antes+e+Depois" alt="antes e depois"></div>
+      <div class="gallery-item" data-aos="flip-left" data-aos-delay="100"><img src="https://placehold.co/400x300/f0e2d6/c6a43f?text=Sala+de+Procedimentos" alt="sala clínica"></div>
+      <div class="gallery-item" data-aos="flip-left" data-aos-delay="200"><img src="https://placehold.co/400x300/f0e2d6/c6a43f?text=Recepção+Luxo" alt="recepção"></div>
+      <div class="gallery-item" data-aos="flip-left" data-aos-delay="300"><img src="https://placehold.co/400x300/f0e2d6/c6a43f?text=Tratamento+Facial" alt="tratamento"></div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div class="section-title" data-aos="fade-up">O que nossos pacientes dizem</div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-aos="fade-up"><i class="fas fa-quote-left"></i><p>"Atendimento incrível, amei meu resultado! Dra Graciene é muito atenciosa, super recomendo."</p><h4>— Mariana S.</h4></div>
+      <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-quote-left"></i><p>"Fiz botox e ficou super natural. Ambiente limpo, sofisticado e me senti segura o tempo todo."</p><h4>— Fernanda L.</h4></div>
+      <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-quote-left"></i><p>"Profissional exemplar, mudou minha autoestima com preenchimento. Atendimento nota 1000!"</p><h4>— Juliana R.</h4></div>
+    </div>
+  </section>
+
+  <!-- AGENDAMENTO -->
+  <section id="agendamento">
+    <div class="section-title" data-aos="fade-up">Agende sua consulta</div>
+    <div class="section-sub" data-aos="fade-up">Preencha os dados e entraremos em contato para confirmar seu horário</div>
+    <div class="form-card" data-aos="zoom-in">
+      <form id="formAgendamento">
+        <div class="form-group"><input type="text" id="nome" placeholder="Nome completo" required></div>
+        <div class="form-group"><input type="tel" id="telefone" placeholder="Telefone com WhatsApp" required></div>
+        <div class="form-group"><select id="servicoSelect" required><option value="">Selecione o serviço</option><option>Botox</option><option>Preenchimento facial</option><option>Depilação</option><option>Limpeza de pele</option><option>Outros procedimentos</option></select></div>
+        <div class="form-group"><input type="date" id="data" required></div>
+        <button type="submit" class="btn-gold" style="width:100%; justify-content:center;"><i class="far fa-calendar-check"></i> Solicitar Agendamento</button>
+        <p style="font-size:12px; margin-top:15px; text-align:center">*Entraremos em contato para confirmar disponibilidade.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="section-title" data-aos="fade-up">Contato & Localização</div>
+    <div class="contact-grid">
+      <div class="contact-info" data-aos="fade-right">
+        <p><i class="fas fa-map-marker-alt" style="color: var(--gold); width: 30px;"></i> Av. Paulista, 1000 - Bela Vista, São Paulo - SP</p>
+        <p><i class="fab fa-whatsapp" style="color: var(--gold);"></i> (11) 98765-4321</p>
+        <p><i class="fab fa-instagram" style="color: var(--gold);"></i> @clinicagracienemoura</p>
+        <p><i class="far fa-envelope" style="color: var(--gold);"></i> contato@gracienemoura.com</p>
+        <button class="btn-outline-gold" id="btnContatoWhats"><i class="fab fa-whatsapp"></i> Conversar agora</button>
+      </div>
+      <div class="map-placeholder" data-aos="fade-left">
+        <i class="fas fa-map" style="font-size: 3rem; color: #c6a43f;"></i> <span style="margin-left: 8px;">Google Maps - Clínica Graciene Moura</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>Clínica Graciene Moura - Cuidado, estética e ciência. © 2025 | Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Inicializar animações AOS
+  AOS.init({ duration: 800, once: true, offset: 80 });
+
+  // Função genérica para abrir WhatsApp (número fictício, substitua depois)
+  function abrirWhatsApp(textoPadrao) {
+    let numero = "5511999999999";  // Número demo (substitua pelo real)
+    let mensagem = encodeURIComponent(textoPadrao);
+    window.open(`https://wa.me/${numero}?text=${mensagem}`, '_blank');
+  }
+
+  // Botões principais de whatsapp
+  const btnWhatsHero = document.getElementById('btnWhatsHero');
+  const btnContatoWhats = document.getElementById('btnContatoWhats');
+  if(btnWhatsHero) {
+    btnWhatsHero.addEventListener('click', () => abrirWhatsApp("Olá! Gostaria de saber mais sobre os procedimentos da Clínica Graciene Moura."));
+  }
+  if(btnContatoWhats) {
+    btnContatoWhats.addEventListener('click', () => abrirWhatsApp("Olá! Gostaria de conversar sobre agendamento e serviços."));
+  }
+
+  // Botão flutuante já tem href, mas pode padronizar
+  const floatWhats = document.querySelector('.whatsapp-float');
+  if(floatWhats) {
+    floatWhats.addEventListener('click', (e) => {
+      e.preventDefault();
+      abrirWhatsApp("Olá! Vim pelo site e gostaria de mais informações.");
+    });
+  }
+
+  // Botões "Agendar" nos cards de serviço (leva para seção de agendamento e pré-seleciona serviço)
+  const serviceBtns = document.querySelectorAll('.service-agendar');
+  const servicoSelect = document.getElementById('servicoSelect');
+  const agendamentoSection = document.getElementById('agendamento');
+
+  function scrollToAgendamento() {
+    agendamentoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  serviceBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const servico = btn.getAttribute('data-servico');
+      if(servicoSelect && servico) {
+        for(let i=0; i<servicoSelect.options.length; i++) {
+          if(servicoSelect.options[i].text === servico) {
+            servicoSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      scrollToAgendamento();
+    });
+  });
+
+  // Botão hero "Agendar consulta"
+  const btnAgendarHero = document.getElementById('btnAgendarHero');
+  if(btnAgendarHero) {
+    btnAgendarHero.addEventListener('click', () => scrollToAgendamento());
+  }
+
+  // Formulário de agendamento (simulação com alerta e mensagem)
+  const formAgenda = document.getElementById('formAgendamento');
+  if(formAgenda) {
+    formAgenda.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const servico = document.getElementById('servicoSelect').value;
+      const data = document.getElementById('data').value;
+
+      if(!nome || !telefone || !servico || !data) {
+        alert("Por favor, preencha todos os campos.");
+        return;
+      }
+      // Envia via WhatsApp com resumo para a clínica (demonstração)
+      const msgAgendamento = `Olá, sou ${nome}, gostaria de agendar o serviço *${servico}* para o dia ${data}. Meu telefone: ${telefone}. Aguardo confirmação.`;
+      abrirWhatsApp(msgAgendamento);
+      // Limpeza opcional
+      formAgenda.reset();
+      alert("Solicitação enviada! Você será redirecionado ao WhatsApp para finalizar o agendamento.");
+    });
+  }
+  
+  // Pequena interação com links do menu suave
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if(hash && hash.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if(target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
